@@ -1,0 +1,36 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Photo } from '../photography';
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+const images = await Promise.all(photos.map(async (photo) => ({
+  ...photo,
+  full: await getImage({
+    src: photo.src,
+    width: Math.min(photo.src.width, 2400),
+    format: 'webp',
+  }),
+})));
+---
+
+<ul class="grid" role="list">
+  {images.map(({ src, alt, caption, full }) => (
+    <li>
+      <figure>
+        <a href={full.src} class="photo">
+          <Image
+            src={src}
+            alt={alt}
+            widths={[360, 600, 900, 1200]}
+            sizes="(min-width: 1248px) 374px, (min-width: 960px) 31vw, (min-width: 360px) calc(50vw - 24px), calc(100vw - 40px)"
+          />
+        </a>
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    </li>
+  ))}
+</ul>

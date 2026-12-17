@@ -1,55 +1,29 @@
 {
   "name": "mattbanks-website",
-  "version": "0.0.1",
-  "description": "Matt Banks Personal Website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Matt Banks personal website",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mattbanks/mattbanks.git"
   },
-  "dependencies": {
-    "@browniebroke/gatsby-image-gallery": "^7.2.0",
-    "@emotion/styled": "^11.10.5",
-    "gatsby": "^5.3.3",
-    "gatsby-plugin-google-analytics": "^5.3.0",
-    "gatsby-plugin-image": "^3.3.2",
-    "gatsby-plugin-manifest": "^5.3.1",
-    "gatsby-plugin-offline": "^6.3.1",
-    "gatsby-plugin-sass": "^6.3.1",
-    "gatsby-plugin-sharp": "^5.3.2",
-    "gatsby-source-filesystem": "^5.3.1",
-    "gatsby-transformer-sharp": "^5.3.1",
-    "node-sass": "^8.0.0",
-    "prop-types": "^15.8.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-helmet": "^6.1.0",
-    "react-scrollspy": "^3.4.3",
-    "smoothscroll-polyfill": "^0.4.4"
+  "engines": {
+    "node": ">=26"
   },
   "scripts": {
-    "develop": "gatsby develop",
-    "build": "npm run clean && gatsby build",
-    "deploy": "npm run clean && gatsby build --prefix-paths && gh-pages -d public",
-    "serve": "gatsby serve",
-    "clean": "rimraf .cache public",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "babel-eslint": "^10.1.0",
-    "eslint": "^8.30.0",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-config-wesbos": "^3.1.4",
-    "eslint-plugin-html": "^7.1.0",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-jsx-a11y": "^6.6.1",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-react": "^7.31.11",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "prettier": "^2.8.1",
-    "rimraf": "^3.0.2"
-  },
-  "license": "MIT"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
 }

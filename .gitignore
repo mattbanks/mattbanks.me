@@ -54,9 +54,10 @@ typings/
 # dotenv environment variable files
 .env*
 
-# gatsby files
-.cache/
-public
+# build output
+dist/
+.astro/
+.netlify/
 
 # Mac files
 .DS_Store

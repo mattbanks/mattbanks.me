@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import headshot from '../assets/headshot.jpg';
+import heroLandscape from '../assets/hero-landscape.jpg';
+import { photos } from '../photography';
+import { site } from '../site';
+
+const year = new Date().getFullYear();
+---
+
+<Base>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/">
+      <img src="/favicon.svg" width="32" height="32" alt="" />
+      {site.name}
+    </a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#photos">Photos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-home wrap">
+      <div class="hero-intro">
+        <h1>Engineering leader. <em>Photographer.</em></h1>
+        <p class="lede">
+          I run AI engineering teams at Betterment. When I’m not working, I’m
+          usually holding a coffee or a camera, or standing on the sidelines of
+          a soccer field.
+        </p>
+        <a class="hero-contact" href="#contact">Say hello <span aria-hidden="true">↘</span></a>
+      </div>
+      <Image
+        src={heroLandscape}
+        alt="Autumn trees overlooking a lake and layered mountains"
+        widths={[480, 768, 1080, 1440]}
+        sizes="(min-width: 1280px) 600px, (min-width: 860px) 48vw, 94vw"
+        class="hero-image"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
+
+    <section id="about" class="about wrap">
+      <h2>About</h2>
+      <Image
+        src={headshot}
+        alt="Matt Banks, smiling and giving two thumbs up"
+        widths={[160, 320, 480, 640, 800]}
+        sizes="(min-width: 1100px) 352px, (min-width: 760px) 32vw, 100px"
+        class="headshot"
+      />
+      <div class="prose">
+        <p>These days I lead AI engineering teams at Betterment.</p>
+        <p>
+          I spent over a decade in the gaming industry, leading teams and
+          building the tech behind some pretty amazing games. I led backend
+          engineering for Fireteam Finder in Destiny 2. For League of Legends,
+          I helped build Universe and the webcomic publishing pipeline.
+        </p>
+        <p>
+          At PUBG, I led engineering for the in-game and web experiences for
+          the first PUBG Global Invitational and the launch of the National PUBG League.
+          I also worked on Among Us and NBA 2K.
+        </p>
+        <p>
+          From there I worked as a fractional CTO, helping a couple of fintech
+          startups get their products off the ground and scale their
+          engineering teams. Then I joined Humach as VP of Engineering, where I
+          built and led a team working on digital agents.
+        </p>
+        <p>
+          My wife and I live in MetroWest Massachusetts with our three kids.
+          Between the three of them, there’s a lot of soccer, dance, and gymnastics.
+        </p>
+      </div>
+      <p class="aside">
+        Also a taco consumer, music lover, pour-over coffee and craft beer
+        fan, and Man City and NYCFC supporter.
+      </p>
+    </section>
+
+    <section id="photos" class="photos wrap">
+      <div class="section-head">
+        <h2>Photos</h2>
+        <p>
+          Landscapes, live shows, wildlife, and whatever else is in front of me
+          when I’ve got a camera.
+        </p>
+      </div>
+
+      <PhotoGrid photos={photos} />
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer wrap">
+    <h2>Say hello</h2>
+    <ul class="social" role="list">
+      {
+        site.social.map(({ name, url, icon: Icon }) => (
+          <li>
+            <a href={url} rel="me noopener" target="_blank" aria-label={name} title={name}>
+              <Icon aria-hidden="true" focusable="false" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="fine">&copy; {year} {site.name}</p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <img alt="" />
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous photo">‹</button>
+    <button class="lb-next" aria-label="Next photo">›</button>
+  </dialog>
+</Base>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const img = dialog.querySelector('img')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.grid .photo')];
+  let current = 0;
+
+  const show = (i: number) => {
+    current = (i + links.length) % links.length;
+    const link = links[current];
+    img.src = link.href;
+    img.alt = link.querySelector('img')?.alt ?? '';
+  };
+
+  links.forEach((link, i) => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(i);
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector('.lb-close')!.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lb-prev')!.addEventListener('click', () => show(current - 1));
+  dialog.querySelector('.lb-next')!.addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>
