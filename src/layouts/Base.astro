@@ -3,13 +3,15 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/fraunces/wght-italic.css';
 import '../styles/global.css';
 import { site } from '../site';
+import shareCard from '../assets/matt-banks.jpg';
 
 interface Props {
   title?: string;
 }
 
 const { title = site.title } = Astro.props;
-const shareImage = new URL('/share.jpg', Astro.site).href;
+const shareImage = new URL(shareCard.src, Astro.site).href;
+const shareAlt = 'Matt Banks, engineering leader and photographer. Autumn foliage overlooking a lake and mountains.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -32,8 +34,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:description" content={site.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content={String(shareCard.width)} />
+    <meta property="og:image:height" content={String(shareCard.height)} />
+    <meta property="og:image:alt" content={shareAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
   </head>
   <body>
     <slot />
