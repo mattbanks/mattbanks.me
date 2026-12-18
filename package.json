@@ -6,7 +6,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mattbanks/mattbanks.git"
+    "url": "git+https://github.com/mattbanks/mattbanks.me.git"
   },
   "engines": {
     "node": ">=24"

@@ -1,4 +1,4 @@
-## Matt Banks personal site
+# mattbanks.me
 
 My personal site, built with [Astro](https://astro.build).
 
