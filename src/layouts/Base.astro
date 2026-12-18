@@ -4,15 +4,44 @@ import '@fontsource-variable/fraunces/wght-italic.css';
 import '../styles/global.css';
 import { site } from '../site';
 import shareCard from '../assets/matt-banks.jpg';
+import headshot from '../assets/headshot.jpg';
 
 interface Props {
   title?: string;
+  /** Keep the page out of search results (used by the 404 page). */
+  noindex?: boolean;
 }
 
-const { title = site.title } = Astro.props;
+const { title = site.title, noindex = false } = Astro.props;
 const shareImage = new URL(shareCard.src, Astro.site).href;
 const shareAlt = 'Matt Banks, engineering leader and photographer. Autumn foliage overlooking a lake and mountains.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL('/', Astro.site).href;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${home}#person`,
+      name: site.name,
+      url: home,
+      image: new URL(headshot.src, Astro.site).href,
+      description: site.description,
+      jobTitle: 'Engineering leader',
+      knowsAbout: ['Engineering leadership', 'AI engineering', 'Game development', 'Photography'],
+      sameAs: site.social.map((s) => s.url),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: site.name,
+      url: home,
+      inLanguage: 'en-US',
+      publisher: { '@id': `${home}#person` },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -23,12 +52,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={site.description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={site.description} />
@@ -40,6 +74,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content={shareAlt} />
+    <meta name="twitter:creator" content="@mattbanks" />
+
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
   <body>
     <slot />

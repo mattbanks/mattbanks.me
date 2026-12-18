@@ -8,7 +8,7 @@ export const site = {
   name: 'Matt Banks',
   title: 'Matt Banks — Engineering leader & photographer',
   description:
-    'Matt Banks runs AI engineering teams at Betterment and takes a lot of photos.',
+    'Matt Banks leads AI engineering teams. He spent over a decade building games like Destiny 2 and League of Legends, and he takes a lot of photos.',
   social: [
     { name: 'Instagram', url: 'https://instagram.com/mattbanks', icon: Instagram },
     { name: 'Threads', url: 'https://www.threads.com/@mattbanks', icon: Threads },
