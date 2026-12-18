@@ -264,12 +264,12 @@ h2 {
 
 .about {
   display: grid;
-  grid-template-columns: 1fr 6.25rem;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "heading portrait"
-    "bio bio"
-    "interests interests";
-  align-items: center;
+    "heading"
+    "portrait"
+    "bio"
+    "interests";
   row-gap: 1.25rem;
   padding-block: clamp(2.5rem, 6vw, 5rem);
   border-top: 1px solid var(--line);
@@ -291,8 +291,8 @@ h2 {
 
 .headshot {
   grid-area: portrait;
-  width: 100%;
-  aspect-ratio: 1;
+  width: min(66%, 18rem);
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
   border-radius: 0.5rem;
@@ -300,7 +300,7 @@ h2 {
 
 @media (min-width: 760px) {
   .headshot {
-    aspect-ratio: 4 / 5;
+    width: 100%;
   }
 }
 

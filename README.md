@@ -6,7 +6,7 @@ My personal site, built with [Astro](https://astro.build).
 
 ## Setup
 
-Requires Node 26 (see `.nvmrc`).
+Requires Node 24 (see `.nvmrc`).
 
 1. `npm install`
 2. `npm run dev`

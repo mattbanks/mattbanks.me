@@ -9,7 +9,7 @@
     "url": "git+https://github.com/mattbanks/mattbanks.git"
   },
   "engines": {
-    "node": ">=26"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "astro dev",
